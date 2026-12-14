@@ -1,0 +1,11 @@
+---
+// H2 of a route stop: a marker on the rail + the heading split into words for the "arrival" effect.
+// Words are plain inline spans, so the heading reads and indexes as normal text without scripts.
+interface Props { text: string; id?: string; terminal?: boolean; }
+const { text, id, terminal = false } = Astro.props;
+const words = text.split(" ");
+---
+<div class="stop-head">
+  <span class:list={["rail-marker", { "rail-marker--terminal": terminal }]} aria-hidden="true"></span>
+  <h2 class="h2" id={id}>{words.map((w, i) => (<><span class="w" style={`--i:${i}`}>{w}</span>{i < words.length - 1 ? " " : ""}</>))}</h2>
+</div>

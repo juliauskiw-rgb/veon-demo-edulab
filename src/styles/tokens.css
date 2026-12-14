@@ -1,0 +1,111 @@
+/* Hallmark · shape: route-index · genre: editorial · theme: custom · job: book · idea: "Одна червона лінія маршруту від шкільних предметів до апостилю; кожна задача — зупинка" · vibe: "ясний маршрут, фірмовий синьо-червоний, без декору"
+ * paper: #F3F5F9 · accent: #D52B30 · display: Overpass · body: Ubuntu Sans · hero: H1 ліворуч, дзвінок, схема маршруту з п'ятьма зупинками на всю ширину · nav: якорі в порядку маршруту + телефон, смуга прогресу · footer: рядок-фінал маршруту з юрособою · surface: absolute #FFFFFF (concept.md) · imagery: none (2 слоти «зображення клієнта») · signature: червона лінія маршруту до номера телефону
+ * axes: light/grotesk-sans/chromatic-red · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: imagery, no client photos — type scale and the route line carry the page, two honest client-image slots */
+/* Hallmark · waive 7b · --color-surface #FFFFFF and white text on the brand blue/red are fixed in design/concept.md (palette table, contrast 7.9:1 on #1D48B5); the page ground is the tinted #F3F5F9 · approved concept outranks the gate (docs/process/hallmark.md, priority 2) */
+/* Hallmark · answer F4 · one filled red action per screen; .btn--light is the same primary recipe inverted for the single blue section (red on blue is 1.6:1) */
+/* Hallmark · waive 24b · .rail-marker margin-top is derived from --fs-h2 at every width; the stop marker sits on the first line of the heading · optical alignment to the type size, not a spacing value */
+/* Hallmark · waive 59 · sections are continuous bands so the route rail runs unbroken from hero to the phone; the visual gap is --section-gap split as padding inside each band (112–160 px at 1440) · the signature rail must run unbroken between sections */
+/* Client design tokens from design/concept.md (veon-concept: colors, fonts). One token system for the whole site. */
+
+/* Metric fallbacks (capsize ascent/descent of the self-hosted files; widths measured against Arial: Overpass 700–800 ≈ 1.00, Ubuntu Sans ≈ 1.01) keep text boxes stable while fonts swap. */
+@font-face {
+  font-family: "Overpass Fallback";
+  src: local("Arial");
+  size-adjust: 100%;
+  ascent-override: 88.3%;
+  descent-override: 38.3%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Ubuntu Sans Fallback";
+  src: local("Arial");
+  size-adjust: 101%;
+  ascent-override: 93%;
+  descent-override: 25.7%;
+  line-gap-override: 0%;
+}
+
+:root {
+  /* Palette (concept.md § Палитра) */
+  --color-bg: #F3F5F9;
+  --color-surface: #FFFFFF;
+  --color-text: #0D1A3A;
+  --color-text-muted: #4A5675;
+  --color-primary: #1D48B5;
+  --color-primary-deep: #132F7A;
+  --color-accent: #D52B30;
+  --color-accent-hover: #A81E23;
+  --color-border: #D3DAE7;
+  --color-rail-track: #7F8BA8;
+  --color-on-primary-muted: #C9D5F5;
+  --color-on-primary: var(--color-surface);
+  --color-accent-ink: var(--color-surface);
+  --color-selection: var(--color-on-primary-muted);
+  --color-line: var(--color-accent);
+  --color-focus: var(--color-primary);
+
+  /* Type */
+  --font-display: "Overpass Variable", "Overpass Fallback", system-ui, sans-serif;
+  --font-body: "Ubuntu Sans Variable", "Ubuntu Sans Fallback", system-ui, sans-serif;
+  --fs-h1: clamp(2.25rem, 0.5rem + 8.6vw, 5.75rem);
+  --fs-h2: clamp(2.125rem, 1.6rem + 2.2vw, 3.5rem);
+  --fs-h3: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
+  --fs-lead: clamp(1.1875rem, 1.1rem + 0.3vw, 1.375rem);
+  --fs-body: clamp(1.0625rem, 1.03rem + 0.1vw, 1.125rem);
+  --fs-small: 0.9375rem;
+  --fs-phone: clamp(1.75rem, 11vw - 0.5rem, 4.5rem);
+  --lh-tight: 1.02;
+  --lh-head: 1.08;
+  --lh-body: 1.55;
+
+  /* Space: scale of 8 (8 · 16 · 24 · 32 · 48 · 72 · 112 · 160) */
+  --s-1: 0.5rem;
+  --s-2: 1rem;
+  --s-3: 1.5rem;
+  --s-4: 2rem;
+  --s-5: 3rem;
+  --s-6: 4.5rem;
+  --s-7: 7rem;
+  --s-8: 10rem;
+  --space: 1.25rem;
+  --gap: 1rem;
+  --container: 1280px;
+  --section-gap: var(--s-6);
+
+  /* Route line */
+  --line-w: 3px;
+  --rail-x: 8px;
+  --content-x: 28px;
+  --marker: 14px;
+
+  /* Shape */
+  --radius: 4px;
+  --radius-surface: 8px;
+  --tap: 44px;
+  --btn-h: 56px;
+  --header-h: 64px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 420ms;
+  --dur-fast: 200ms;
+  --dur-draw: 500ms;
+}
+
+@media (min-width: 768px) {
+  :root { --space: 2rem; --content-x: 48px; }
+}
+@media (min-width: 1024px) {
+  :root {
+    --gap: 1.5rem;
+    --rail-x: 12px;
+    --btn-h: 52px;
+    --header-h: 72px;
+    --section-gap: var(--s-7);
+    --dur-draw: 700ms;
+  }
+}
+@media (min-width: 1280px) {
+  :root { --section-gap: var(--s-8); }
+}

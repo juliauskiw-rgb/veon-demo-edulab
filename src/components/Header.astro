@@ -1,0 +1,42 @@
+---
+import Logo from "./Logo.astro";
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { NAV, PHONE_HREF, PHONE_TEXT, INSTAGRAM, EMAIL, FUTURE, mailto } from "../data/site";
+---
+<header class="site-header" data-rec="R-005">
+  <div class="wrap site-header__row">
+    <Logo />
+    <nav class="site-nav" aria-label="Основна навігація">
+      <ul class="site-nav__list">
+        {NAV.map((n) => <li><a class="site-nav__link" href={n.href} data-nav={n.href.slice(1)}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <FutureLink note={FUTURE} class="site-header__cabinet">Кабінет учня</FutureLink>
+      <a class="site-header__phone" href={PHONE_HREF}>{PHONE_TEXT}</a>
+      <a class="btn btn--call site-header__call" href={PHONE_HREF}><Icon name="phone" size={18} /><span>Подзвонити</span></a>
+      <a class="icon-btn site-header__call-icon" href={PHONE_HREF} aria-label={`Подзвонити: ${PHONE_TEXT}`}><Icon name="phone" size={22} /></a>
+      <button class="icon-btn site-header__menu" type="button" popovertarget="menu" aria-label="Відкрити меню" data-rec="R-012"><Icon name="menu" size={24} /></button>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"><span class="progress__fill"></span></div>
+</header>
+
+<div id="menu" class="menu" popover aria-label="Меню">
+  <div class="menu__top wrap">
+    <Logo />
+    <button class="icon-btn" type="button" popovertarget="menu" popovertargetaction="hide" aria-label="Закрити меню"><Icon name="close" size={24} /></button>
+  </div>
+  <nav class="menu__body wrap" aria-label="Меню розділів">
+    <ol class="menu__list">
+      {NAV.map((n) => <li><a class="menu__link" href={n.href}>{n.label}</a></li>)}
+    </ol>
+    <FutureLink note={FUTURE} class="menu__cabinet">Кабінет учня</FutureLink>
+    <div class="menu__channels">
+      <a class="btn btn--call btn--wide" href={PHONE_HREF}><Icon name="phone" size={20} /><span>Подзвонити, {PHONE_TEXT}</span></a>
+      <a class="channel" href={INSTAGRAM} target="_blank" rel="noopener"><Icon name="instagram" /><span>Написати в Instagram</span></a>
+      <a class="channel" href={mailto("Консультація")}><Icon name="mail" /><span>{EMAIL}</span></a>
+    </div>
+  </nav>
+</div>

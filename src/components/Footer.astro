@@ -1,0 +1,31 @@
+---
+import Logo from "./Logo.astro";
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { PHONE_HREF, PHONE_TEXT, EMAIL, INSTAGRAM, FACEBOOK, ADDRESS, MAP_URL, FUTURE, mailto } from "../data/site";
+---
+<footer class="site-footer">
+  <div class="wrap site-footer__row">
+    <Logo size={44} />
+    <address class="site-footer__contacts">
+      <a href={MAP_URL} target="_blank" rel="noopener">Львів, {ADDRESS}</a>
+      <a href={PHONE_HREF}>{PHONE_TEXT}</a>
+      <a href={mailto("Консультація")}>{EMAIL}</a>
+    </address>
+    <ul class="site-footer__social" data-rec="R-004">
+      <li><a class="channel" href={INSTAGRAM} target="_blank" rel="noopener"><Icon name="instagram" /><span>Instagram</span></a></li>
+      <li><a class="channel" href={FACEBOOK} target="_blank" rel="noopener"><Icon name="facebook" /><span>Facebook</span></a></li>
+    </ul>
+    <ul class="site-footer__pages">
+      <li><FutureLink note={FUTURE}>Про нас</FutureLink></li>
+      <li><FutureLink note={FUTURE}>Оферта</FutureLink></li>
+      <li><FutureLink note={FUTURE}>Політика конфіденційності</FutureLink></li>
+    </ul>
+  </div>
+  <div class="site-footer__base">
+    <div class="wrap site-footer__base-row">
+      <p>ПП «ЕДЮКЕЙШНЛЕБ», ЄДРПОУ 40414938</p>
+      <p>© Education Lab</p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,23 @@
+---
+import Base from "../layouts/Base.astro";
+import "@fontsource-variable/overpass/wght.css";
+import "@fontsource-variable/ubuntu-sans/wght.css";
+import "../styles/site.css";
+import Logo from "../components/Logo.astro";
+import Icon from "../components/Icon.astro";
+import { PHONE_HREF, PHONE_TEXT } from "../data/site";
+---
+<Base lang="uk" title="Сторінку не знайдено — Education Lab" description="Такої сторінки немає. Поверніться на головну Education Lab або зателефонуйте нам.">
+  <section class="wrap notfound">
+    <Logo href="/" />
+    <h1 class="h2">Такої сторінки немає</h1>
+    <p class="lead">Маршрут починається на головній: там усі напрями центру й контакти.</p>
+    <div class="actions">
+      <a class="btn btn--call" href="/"><span>На головну</span></a>
+      <a class="channel" href={PHONE_HREF}><Icon name="phone" /><span>{PHONE_TEXT}</span></a>
+    </div>
+  </section>
+</Base>
+<style>
+  .notfound { display: grid; gap: var(--s-3); justify-items: start; padding-block: var(--s-6); }
+</style>

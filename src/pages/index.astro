@@ -1,0 +1,251 @@
+---
+import Base from "../layouts/Base.astro";
+import "@fontsource-variable/overpass/wght.css";
+import "@fontsource-variable/ubuntu-sans/wght.css";
+import "../styles/site.css";
+import overpassCyr from "@fontsource-variable/overpass/files/overpass-cyrillic-wght-normal.woff2?url";
+import overpassLat from "@fontsource-variable/overpass/files/overpass-latin-wght-normal.woff2?url";
+import Section from "../components/Section.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import Icon from "../components/Icon.astro";
+import FutureLink from "../components/FutureLink.astro";
+import StopHeading from "../components/StopHeading.astro";
+import { PHONE_HREF, PHONE_TEXT, INSTAGRAM, FACEBOOK, EMAIL, ADDRESS, MAP_URL, FUTURE, mailto } from "../data/site";
+
+const title = "Education Lab — освітній центр у Львові: НМТ, IELTS, мови";
+const description = "Підготовка до НМТ, IELTS і FCE, курси мов і шкільних предметів, табори, переклади й апостиль. Львів, вул. Шпитальна, 9, і онлайн. +38 098 711 00 53";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": ["EducationalOrganization", "LocalBusiness"],
+  name: "Education Lab",
+  legalName: "ПП «ЕДЮКЕЙШНЛЕБ»",
+  telephone: "+380987110053",
+  email: EMAIL,
+  address: { "@type": "PostalAddress", streetAddress: "вул. Шпитальна, 9", addressLocality: "Львів", addressCountry: "UA" },
+  sameAs: [INSTAGRAM, FACEBOOK],
+};
+
+const stops = [
+  { href: "#languages", name: "Мови й шкільні предмети", facts: "Англійська, німецька, польська, французька; предмети для різних класів" },
+  { href: "#nmt", name: "НМТ", facts: "Українська мова, математика, історія України" },
+  { href: "#certificates", name: "IELTS і FCE", facts: "Підготовка та допомога з реєстрацією на іспит" },
+  { href: "#camps", name: "Табори", facts: "Англійська на канікулах, супровід 24/7", kind: "loop" },
+  { href: "#translations", name: "Переклад і апостиль", facts: "Документи для вступу, роботи й переїзду", kind: "terminal" },
+];
+---
+<Base lang="uk" title={title} description={description}>
+  <Fragment slot="head">
+    <link rel="preload" href={overpassCyr} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={overpassLat} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+  <Header slot="header" />
+
+  <Section id="hero" rec="R-002" class="hero">
+    <div class="wrap hero__grid">
+      <h1 class="hero__title" data-rec="R-003,R-102">Від школи до міжнародного <span class="nowrap">сертифіката —</span> освітній центр у Львові та онлайн</h1>
+      <div class="hero__lead">
+        <p class="hero__sentence">Заняття на вул. Шпитальній, 9 або онлайн з будь-якого міста.</p>
+        <a class="btn btn--call btn--hero" href={PHONE_HREF} data-rec="R-005,G-R001,M-R004"><Icon name="phone" size={20} /><span>Подзвонити</span><span class="btn__num">{PHONE_TEXT}</span></a>
+      </div>
+      <ul class="hero__aside">
+        <li><a class="channel" href={INSTAGRAM} target="_blank" rel="noopener"><Icon name="instagram" /><span>Написати в Instagram</span></a></li>
+        <li><a class="channel" href={FACEBOOK} target="_blank" rel="noopener" data-rec="R-009"><Icon name="facebook" /><span>Відгуки у Facebook</span></a></li>
+      </ul>
+      <div class="hero__route">
+      <nav class="route" aria-label="Оберіть свою задачу" data-rec="R-008,R-012">
+        <ol class="route__list">
+          {stops.map((s, i) => (
+            <li class:list={["route__stop", s.kind && `route__stop--${s.kind}`]} style={`--i:${i}`}>
+              <a class="route__link" href={s.href}>
+                <span class="route__marker" aria-hidden="true"></span>
+                <span class="route__name">{s.name}</span>
+                <span class="route__facts">{s.facts}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="languages" class="stop stop--languages">
+    <div class="wrap stop__wrap">
+      <span class="rail" aria-hidden="true"><span class="rail__fill"></span></span>
+      <div class="stop__head"><StopHeading text="Курси іноземних мов і шкільні предмети" /></div>
+      <div class="lang__main">
+        <ul class="lang__words" aria-label="Мови">
+          <li>Англійська</li><li>Німецька</li><li>Польська</li><li>Французька</li>
+        </ul>
+        <p class="lead">Онлайн або офлайн у центрі на Шпитальній, 9. Для тих, хто хоче говорити, — speaking club з носієм мови.</p>
+      </div>
+      <div class="lang__side">
+        <h3 class="h3">Шкільні предмети для різних класів</h3>
+        <ul class="plain-list">
+          <li>Математика</li><li>Історія</li><li>Українська мова та література</li><li>Біологія</li><li>Хімія</li><li>Фізика</li>
+        </ul>
+        <p class="note" data-rec="R-010">Вартість залежить від формату, назвемо у дзвінку.</p>
+        <div class="actions" data-rec="R-005,R-008">
+          <a class="btn btn--call" href={PHONE_HREF}><Icon name="phone" size={18} /><span>Подзвонити</span></a>
+          <a class="channel" href={mailto("Курси мов / шкільні предмети")}><Icon name="mail" /><span>Написати на e-mail</span></a>
+        </div>
+        <p class="future-row" data-rec="R-016"><FutureLink note={FUTURE}>Усі мовні курси</FutureLink><FutureLink note={FUTURE}>Шкільні предмети</FutureLink></p>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="nmt" class="stop stop--blue">
+    <div class="wrap stop__wrap">
+      <span class="rail" aria-hidden="true"><span class="rail__fill"></span></span>
+      <div class="stop__head stop__head--wide"><StopHeading text="Підготовка до НМТ з української мови, математики та історії України" /></div>
+      <div class="nmt__main">
+        <ul class="nmt__formats" aria-label="Формати">
+          <li>Онлайн: живі заняття й записи</li><li>Офлайн у центрі</li><li>Групові заняття</li><li>Індивідуальні заняття</li>
+        </ul>
+        <p class="lead">Онлайн-кабінет з тестами й домашніми завданнями, щоб бачити прогрес між заняттями.</p>
+        <div class="nmt__trial">
+          <h3 class="h3">Пробне НМТ</h3>
+          <p>Онлайн і очно: на базі Львівської гімназії «Престиж», вул. Ветеранів, 11. Щодня, реєстрація з 09:45 до 10:00.</p>
+          <p class="nmt__price">Пробне НМТ з математики від 120 грн <span class="muted">(за даними сайту центру)</span></p>
+        </div>
+        <p class="note" data-rec="R-010">Вартість курсу залежить від предмета й формату, назвемо у дзвінку.</p>
+        <div class="actions" data-rec="R-005,R-008">
+          <a class="btn btn--light" href={PHONE_HREF}><Icon name="phone" size={18} /><span>Подзвонити</span></a>
+          <a class="channel" href={mailto("НМТ: консультація")}><Icon name="mail" /><span>Написати на e-mail</span></a>
+        </div>
+        <p class="future-row" data-rec="R-016"><FutureLink note={FUTURE}>Програма з кожного предмета</FutureLink><FutureLink note={FUTURE}>Розклад пробного НМТ</FutureLink></p>
+      </div>
+      <div class="nmt__side">
+        <h3 class="h3">Як проходить підготовка</h3>
+        <ol class="mini-route">
+          <li>Діагностика рівня</li><li>Побудова плану</li><li>Системна підготовка</li><li>Пробні НМТ</li><li>Фінальна стратегія складання</li>
+        </ol>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="certificates" class="stop stop--certificates">
+    <div class="wrap stop__wrap">
+      <span class="rail" aria-hidden="true"><span class="rail__fill"></span></span>
+      <div class="stop__head stop__head--wide"><StopHeading text="Підготовка до IELTS і FCE та реєстрація на іспит" /></div>
+      <div class="fork">
+        <div class="fork__branch">
+          <span class="fork__node" aria-hidden="true"></span>
+          <h3 class="fork__title">IELTS</h3>
+          <p class="lead">Для навчання та роботи за кордоном.</p>
+          <FutureLink note={FUTURE}>Детальніше про IELTS</FutureLink>
+        </div>
+        <div class="fork__branch">
+          <span class="fork__node" aria-hidden="true"></span>
+          <h3 class="fork__title">FCE</h3>
+          <p class="lead">Сертифікат рівня B2 без строку дії.</p>
+          <FutureLink note={FUTURE}>Детальніше про FCE</FutureLink>
+        </div>
+      </div>
+      <div class="cert__common">
+        <p class="cert__skills">Writing, Listening, Reading і Speaking, пробні іспити (mock tests) та speaking club.</p>
+        <p>Допомагаємо обрати дату, зареєструватися на іспит і підготувати документи. Не знаєте свій рівень? Напишіть нам: почнемо з тесту на рівень.</p>
+      </div>
+      <div class="actions cert__actions" data-rec="R-005,R-008">
+        <a class="btn btn--call" href={PHONE_HREF}><Icon name="phone" size={18} /><span>Подзвонити</span></a>
+        <a class="channel" href={INSTAGRAM} target="_blank" rel="noopener"><Icon name="instagram" /><span>Написати в Instagram</span></a>
+        <a class="channel" href={mailto("IELTS / FCE: консультація")}><Icon name="mail" /><span>Написати на e-mail</span></a>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="camps" class="stop stop--camps">
+    <div class="wrap stop__wrap">
+      <span class="rail" aria-hidden="true"><span class="rail__fill"></span></span>
+      <div class="stop__head"><StopHeading text="Освітні табори з англійською" /></div>
+      <div class="loop">
+        <div class="loop__body">
+          <p class="loop__announce">Зимовий табір у Таїланді, 2027: анонс в Instagram</p>
+          <ul class="plain-list plain-list--cols">
+            <li>Англійська на практиці</li><li>Speaking club</li><li>Проживання</li><li>Харчування</li><li>Супровід кураторів 24/7 і медична підтримка</li>
+          </ul>
+          <p class="note">Дати, вік і вартість зміни розповімо у дзвінку або в Instagram.</p>
+          <div class="actions" data-rec="R-005,R-008">
+            <a class="btn btn--call" href={INSTAGRAM} target="_blank" rel="noopener"><Icon name="instagram" size={18} /><span>Написати в Instagram</span></a>
+            <a class="channel" href={PHONE_HREF}><Icon name="phone" /><span>Подзвонити</span></a>
+            <a class="channel" href={mailto("Табір: дати та умови")}><Icon name="mail" /><span>Написати на e-mail</span></a>
+          </div>
+          <p class="future-row" data-rec="R-016"><FutureLink note={FUTURE}>Програма таборів</FutureLink></p>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="translations" class="stop stop--surface">
+    <div class="wrap stop__wrap">
+      <span class="rail" aria-hidden="true"><span class="rail__fill"></span></span>
+      <div class="stop__head stop__head--wide"><StopHeading text="Переклади документів і апостиль у Львові" terminal /></div>
+      <div class="tr__main">
+        <ul class="tr__docs" aria-label="Документи">
+          <li>Атестати</li><li>Дипломи</li><li>Сертифікати</li><li>Паспорти</li><li>Довідки</li><li>Контракти</li>
+        </ul>
+        <p class="lead">Для вступу за кордон, міжнародних іспитів, переїзду та роботи.</p>
+      </div>
+      <dl class="tr__side">
+        <div><dt>Мови</dt><dd>Англійська, німецька, польська, французька, іспанська та інші за потреби</dd></div>
+        <div><dt>Послуги</dt><dd>Апостиль, нотаріальне засвідчення, пакет документів, консультація щодо вимог країни</dd></div>
+        <div><dt>Строк і вартість</dt><dd>Залежать від типу документа, мови, терміновості та нотаріального засвідчення</dd></div>
+      </dl>
+      <div class="actions tr__actions" data-rec="R-005,R-008">
+        <a class="btn btn--call" href={mailto("Переклад / апостиль", "Тип документа:\nМова перекладу:\nПотрібний термін:\n")}><Icon name="mail" size={18} /><span>Надіслати документ на e-mail</span></a>
+        <a class="channel" href={PHONE_HREF}><Icon name="phone" /><span>Подзвонити</span></a>
+        <FutureLink note={FUTURE}>Перелік документів і мов</FutureLink>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="start" class="stop stop--start">
+    <div class="wrap stop__wrap">
+      <span class="rail" aria-hidden="true"><span class="rail__fill"></span></span>
+      <div class="stop__head"><StopHeading text="Як почати навчання" /></div>
+      <ol class="start__line">
+        <li>Подзвоніть або напишіть</li>
+        <li>визначимо задачу й рівень: діагностика, тест на рівень або пробне НМТ</li>
+        <li>оберемо формат: онлайн чи офлайн, група чи індивідуально</li>
+      </ol>
+    </div>
+  </Section>
+
+  <Section id="contacts" class="stop stop--contacts">
+    <div class="wrap stop__wrap">
+      <div class="contacts__lead">
+        <span class="rail rail--end" aria-hidden="true"><span class="rail__fill"></span></span>
+        <span class="rail-elbow" aria-hidden="true"></span>
+        <StopHeading text="Контакти Education Lab у Львові" />
+        <a class="contacts__phone" href={PHONE_HREF} data-rec="R-005">{PHONE_TEXT}</a>
+      </div>
+      <div class="contacts__info">
+        <address class="contacts__block">
+          <p class="contacts__addr">{ADDRESS}, БЦ «Центр Ділового Партнерства», Львів</p>
+          <a class="channel" href={MAP_URL} target="_blank" rel="noopener"><Icon name="map" /><span>Відкрити на мапі</span></a>
+          <p class="muted">Онлайн: з будь-якого міста.</p>
+          <p class="muted">Години роботи уточнюються, зателефонуйте перед візитом.</p>
+        </address>
+        <ul class="contacts__channels" data-rec="R-004,R-009,R-106,S-R003,M-R005">
+          <li><a class="channel" href={mailto("Консультація")}><Icon name="mail" /><span>{EMAIL}</span></a></li>
+          <li><a class="channel" href={INSTAGRAM} target="_blank" rel="noopener"><Icon name="instagram" /><span>Instagram</span></a></li>
+          <li><a class="channel" href={FACEBOOK} target="_blank" rel="noopener"><Icon name="facebook" /><span>Відгуки у Facebook</span></a></li>
+          <li><FutureLink note={FUTURE}>Кабінет учня</FutureLink></li>
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <div class="callbar" data-rec="R-005,R-012" aria-label="Швидкий зв'язок" role="region">
+    <a class="btn btn--call" href={PHONE_HREF}><Icon name="phone" size={18} /><span>Подзвонити</span></a>
+    <a class="btn btn--outline" href={INSTAGRAM} target="_blank" rel="noopener"><Icon name="instagram" size={18} /><span>Instagram</span></a>
+  </div>
+
+  <Footer slot="footer" />
+</Base>
+
+<script src="../scripts/route.ts"></script>
