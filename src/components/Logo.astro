@@ -6,8 +6,8 @@ const { size = 40, class: cls, href = "#hero" } = Astro.props;
 ---
 <a class:list={["logo", cls]} href={href} aria-label="Education Lab, на початок сторінки">
   <picture>
-    <source type="image/webp" srcset={`/img/logo-mark-56.webp 56w, /img/logo-mark-112.webp 112w, /img/logo-mark-168.webp 168w`} sizes={`${size}px`} />
-    <img class="logo__mark" src="/img/logo-mark-112.png" width={size} height={size} alt="" decoding="async" />
+    <source type="image/webp" srcset={`./img/logo-mark-56.webp 56w, ./img/logo-mark-112.webp 112w, ./img/logo-mark-168.webp 168w`} sizes={`${size}px`} />
+    <img class="logo__mark" src="./img/logo-mark-112.png" width={size} height={size} alt="" decoding="async" />
   </picture>
   <span class="logo__word" aria-hidden="true"><span class="logo__edu">Education</span><span class="logo__lab">Lab</span></span>
 </a>
